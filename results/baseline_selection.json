@@ -1,0 +1,81 @@
+{
+  "n_features": 95,
+  "feature_seconds": 1.6,
+  "train": 9381,
+  "val": 1655,
+  "grid": {
+    "logreg": [
+      {
+        "C": 0.01,
+        "val_q10": 0.6157099697885197,
+        "val_macro_f1": 0.4400301887582316,
+        "fit_seconds": 0.12,
+        "convergence_warnings": 0
+      },
+      {
+        "C": 0.1,
+        "val_q10": 0.6187311178247734,
+        "val_macro_f1": 0.4604328954833178,
+        "fit_seconds": 0.17,
+        "convergence_warnings": 0
+      },
+      {
+        "C": 1.0,
+        "val_q10": 0.6145015105740181,
+        "val_macro_f1": 0.46184492015036727,
+        "fit_seconds": 0.41,
+        "convergence_warnings": 0
+      },
+      {
+        "C": 10.0,
+        "val_q10": 0.6229607250755287,
+        "val_macro_f1": 0.48212385647789546,
+        "fit_seconds": 0.73,
+        "convergence_warnings": 0
+      }
+    ],
+    "linear_svm": [
+      {
+        "C": 0.01,
+        "val_q10": 0.6054380664652568,
+        "val_macro_f1": 0.41284080935878176,
+        "fit_seconds": 1.03,
+        "convergence_warnings": 0
+      },
+      {
+        "C": 0.1,
+        "val_q10": 0.6084592145015105,
+        "val_macro_f1": 0.41564233847320453,
+        "fit_seconds": 1.2,
+        "convergence_warnings": 0
+      },
+      {
+        "C": 1.0,
+        "val_q10": 0.609667673716012,
+        "val_macro_f1": 0.41726378464480884,
+        "fit_seconds": 2.1,
+        "convergence_warnings": 0
+      },
+      {
+        "C": 10.0,
+        "val_q10": 0.6090634441087613,
+        "val_macro_f1": 0.4158592161091995,
+        "fit_seconds": 3.21,
+        "convergence_warnings": 0
+      }
+    ]
+  },
+  "chosen": {
+    "logreg": {
+      "C": 10.0,
+      "val_q10": 0.6229607250755287,
+      "val_macro_f1": 0.48212385647789546
+    },
+    "linear_svm": {
+      "C": 1.0,
+      "val_q10": 0.609667673716012,
+      "val_macro_f1": 0.41726378464480884
+    }
+  },
+  "baseline_row": "logreg"
+}
