@@ -1,0 +1,31 @@
+{
+  "mmseqs2_version": "ae60ef6964f3de689139bcfe290d9fad18f70b06",
+  "parameters": {
+    "sensitivity": 7.5,
+    "search_evalue": 10,
+    "max_seqs": 2000,
+    "remove_if": "shorter-sequence coverage >= 0.80 and (identity >= 0.30 or E <= 1e-06)"
+  },
+  "hpa_proteins": 1717,
+  "with_any_hit": 1374,
+  "removed": 244,
+  "kept": 1473,
+  "removed_by_identity": 185,
+  "removed_by_evalue_only": 105,
+  "kept_labels_per_protein": {
+    "1": 1158,
+    "2": 277,
+    "3": 38
+  },
+  "kept_any_label_by_class": {
+    "Nucleus": 785,
+    "Cytoplasm": 477,
+    "Mitochondrion": 165,
+    "Cell.membrane": 256,
+    "Endoplasmic.reticulum": 65,
+    "Golgi.apparatus": 73,
+    "Lysosome/Vacuole": 2,
+    "Peroxisome": 3
+  },
+  "max_identity_of_kept_with_80pct_coverage": 0.294
+}

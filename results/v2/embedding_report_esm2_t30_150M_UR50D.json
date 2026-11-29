@@ -1,0 +1,31 @@
+{
+  "model": "esm2_t30_150M_UR50D",
+  "jobs": {
+    "train": {
+      "proteins": 9381,
+      "residues": 4431436
+    },
+    "val": {
+      "proteins": 1655,
+      "residues": 773603
+    },
+    "test": {
+      "proteins": 2773,
+      "residues": 1351752
+    },
+    "hard": {
+      "proteins": 490,
+      "residues": 223725
+    },
+    "hpa": {
+      "proteins": 1717,
+      "residues": 460452
+    }
+  },
+  "compute_minutes": 139.9,
+  "residues": 7240968,
+  "disk_gb": 9.39,
+  "threads": 16,
+  "residues_per_second": 863,
+  "residue_file_read_gb_per_s": 0.39
+}

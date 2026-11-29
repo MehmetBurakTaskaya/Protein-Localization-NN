@@ -1,0 +1,46 @@
+{
+  "model": "esm2_t30_150M_UR50D",
+  "variant": "a",
+  "chosen": {
+    "lr": 0.0003,
+    "dropout": 0.25
+  },
+  "settings": [
+    {
+      "lr": 0.001,
+      "dropout": 0.25,
+      "val_q10": 0.8290030211480363,
+      "val_loss": 0.5696437317078927,
+      "best_epoch": 10,
+      "epochs_run": 30,
+      "seconds": 5.9
+    },
+    {
+      "lr": 0.001,
+      "dropout": 0.5,
+      "val_q10": 0.8283987915407856,
+      "val_loss": 0.5689418181912056,
+      "best_epoch": 15,
+      "epochs_run": 35,
+      "seconds": 6.2
+    },
+    {
+      "lr": 0.0003,
+      "dropout": 0.25,
+      "val_q10": 0.829607250755287,
+      "val_loss": 0.5593042471617731,
+      "best_epoch": 26,
+      "epochs_run": 46,
+      "seconds": 8.6
+    },
+    {
+      "lr": 0.0003,
+      "dropout": 0.5,
+      "val_q10": 0.8277945619335347,
+      "val_loss": 0.5521608104878682,
+      "best_epoch": 38,
+      "epochs_run": 58,
+      "seconds": 11.3
+    }
+  ]
+}

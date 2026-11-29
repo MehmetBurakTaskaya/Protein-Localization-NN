@@ -2,6 +2,11 @@
 
 ![Summary: a 35M-parameter ESM-2 model with a small classifier comes within two points of DeepLoc; deleting the first 30 residues removes mitochondrial and plastid recognition; the attention head concentrates on annotated targeting signals but not on the peroxisomal one](figures/fig0_summary.png)
 
+**[Version 2](#version-2)**, inspired by DeepLoc 2.0, used a four times larger ESM-2 model (150M) and
+added an untouched test set from the Human Protein Atlas. On the DeepLoc test set it reached 0.802,
+above DeepLoc's published 0.7797. On the untouched set, however, its gain over version 1 (+0.011
+exact-match accuracy) stayed within noise.
+
 ## What this repository shows
 
 - **The published benchmark number was approached with a much smaller method.** Frozen embeddings
@@ -408,6 +413,147 @@ and then used to change anything.
   - For E1–E4 and E8, the confusion matrix and per-class F1 had been seen.
   - For E5–E7, no deletion or attention number had been computed.
 
+## Version 2
+
+![Version 2: on the untouched HPA set the larger model is not better than version 1 within the bootstrap interval; on the DeepLoc test set (a second look) it reaches 0.802; per location it stays below the published ProtT5 model](figures/v2/fig_v2_summary.png)
+
+**Why.** DeepLoc 2.0 (Thumuluri et al. 2022) replaced DeepLoc's profiles with large pretrained
+protein language models (ESM-1b, 650M parameters, and ProtT5, 3B), kept a single-query attention
+pooling, trained with a focal loss, and added an independent test set from the Human Protein Atlas
+(HPA). Version 2 asked whether the same direction pays off here: a larger frozen ESM-2, attention
+pooling, a C-terminal window for the peroxisomal signal that version 1 missed, a focal loss, and a
+test set that version 1 never touched.
+
+**An honesty note fixed in the plan.** Version 2 was designed after the version 1 test results had
+been seen: attention pooling had been best, the first-30 window had not helped, peroxisomes had been
+missed. Any gain on setDeepLoc or setHARD is therefore a second look at data already used. The claim
+of version 2 rests only on the HPA set.
+
+**What changed, fixed before any version 2 model was trained:**
+
+- **Model.** ESM-2 650M was planned, with a rule written in advance: if the whole embedding was
+  estimated to take more than 10 hours on 16 threads, the 150M model would be used. Timed on 30
+  proteins, 650M was estimated at 15.9 hours on this laptop, so the rule chose **ESM-2 150M**
+  (`esm2_t30_150M_UR50D`, revision `a695f60`, 640 dimensions). Embedding 7.24 M residues took 140
+  minutes on 16 CPU threads (9.4 GB on disk).
+- **Models compared**, each with three seeds, on the training data, length cut, search grid and early
+  stopping of version 1:
+  - (c) attention pooling (primary);
+  - (a) mean pooling;
+  - (d) the mean concatenated with the mean over the last 10 residues, a window for the C-terminal
+    peroxisomal targeting signal;
+  - (af) mean pooling trained with a focal loss (γ = 2).
+- **The untouched test set: HPA.** 1,717 human proteins from DeepLoc 2.0, located by
+  immunofluorescence microscopy, eight locations, up to three per protein.
+  - DeepLoc 2.0 guaranteed at most 30 % identity to *its own* training data, not to the DeepLoc 1.0
+    data used here; four HPA sequences are even identical to DeepLoc 1.0 proteins.
+  - MMseqs2 (sensitivity 7.5) was therefore run against the 11,036 training and validation proteins,
+    with DeepLoc's own criterion: an alignment covering 80 % of the shorter sequence with at least
+    30 % identity, or E ≤ 1e-6.
+  - **244 proteins were removed and 1,473 kept** (HPA-clean). Details:
+    [docs/v2-data-dictionary.md](docs/v2-data-dictionary.md).
+- **Metric on HPA:** exact-match accuracy, the prediction set being the one top class. Proteins with
+  two or three locations can never be exactly right for a single-label model.
+- **Main test:** a paired bootstrap of the exact-match difference on HPA-clean between version 2 (c)
+  and version 1 (c). The version 1 heads were scored on HPA unchanged.
+- **Reference:** LAProtT5 is the closest published model. It is light attention on ProtT5 (3B),
+  trained on the same DeepLoc 1.0 data and predicting a single label. DeepLoc 2.0 scored it on all
+  1,717 HPA proteins.
+
+### Results
+
+HPA-clean, 1,473 proteins (3 seeds, mean ± sd):
+
+| Model | Exact match | Hit rate (top class among the true ones) | Jaccard |
+|---|---|---|---|
+| v1: ESM-2 35M, attention | 0.407 ± 0.012 | 0.537 ± 0.022 | 0.469 ± 0.017 |
+| v1: ESM-2 35M, mean | 0.406 ± 0.004 | 0.546 ± 0.002 | 0.473 ± 0.001 |
+| **v2: ESM-2 150M, attention (primary)** | **0.418 ± 0.013** | 0.559 ± 0.018 | 0.485 ± 0.015 |
+| v2: ESM-2 150M, mean | 0.408 ± 0.008 | 0.555 ± 0.007 | 0.478 ± 0.008 |
+| v2: ESM-2 150M, mean + last 10 | 0.397 ± 0.006 | 0.528 ± 0.005 | 0.459 ± 0.005 |
+| v2: ESM-2 150M, mean, focal loss | 0.418 ± 0.006 | 0.566 ± 0.006 | 0.488 ± 0.006 |
+
+- **Main claim, not supported.** v2 (c) − v1 (c) is +0.011, with a 95 % interval of −0.003 to
+  +0.024. No improvement on the untouched set could be shown.
+- **Beside the published model.** On all 1,717 HPA proteins, version 2 reaches 0.427 exact match and
+  version 1 0.419, against 0.45 for LAProtT5.
+
+MCC per location, all HPA proteins:
+
+| Model | Cytoplasm | Nucleus | Cell membrane | Mitochondrion | ER | Golgi |
+|---|---|---|---|---|---|---|
+| v1: ESM-2 35M, attention | 0.22 | 0.37 | 0.26 | 0.42 | 0.12 | 0.18 |
+| v2: ESM-2 150M, attention | 0.23 | 0.38 | 0.31 | 0.46 | 0.18 | 0.17 |
+| LAProtT5 (ProtT5 3B, published) | 0.33 | 0.45 | 0.30 | 0.59 | 0.22 | 0.26 |
+| DeepLoc 2.0, ProtT5 (published) | 0.36 | 0.44 | 0.36 | 0.56 | 0.17 | 0.31 |
+
+A second look at the version 1 test sets, both already seen:
+
+| Model | setDeepLoc Q10 | Gorodkin | macro-F1 | setHARD Q10 |
+|---|---|---|---|---|
+| v1: ESM-2 35M, attention | 0.771 ± 0.003 | 0.723 ± 0.003 | 0.626 ± 0.013 | 0.571 ± 0.004 |
+| v2: ESM-2 150M, attention | **0.802 ± 0.004** | 0.761 ± 0.005 | 0.685 ± 0.020 | 0.617 ± 0.007 |
+| v2: ESM-2 150M, mean | 0.792 ± 0.002 | 0.748 ± 0.002 | 0.653 ± 0.011 | 0.616 ± 0.004 |
+| v2: ESM-2 150M, mean + last 10 | 0.778 ± 0.004 | 0.731 ± 0.004 | 0.669 ± 0.012 | 0.584 ± 0.007 |
+| v2: ESM-2 150M, mean, focal loss | 0.792 ± 0.003 | 0.749 ± 0.004 | 0.662 ± 0.004 | 0.607 ± 0.006 |
+| DeepLoc 1.0 (published) | 0.7797 | 0.7347 | — | — |
+
+| | Expectation (written before the results) | Result | Held |
+|---|---|---|---|
+| E1v2 | v2 (c) beats v1 (c) on HPA-clean | +0.011 [−0.003, +0.024] | no |
+| E2v2 | attention is not worse than the mean on HPA-clean | +0.010 | yes |
+| E3v2 | the C-terminal window raises peroxisome sensitivity (setDeepLoc) | 10.3 of 30 against 4.3 of 30 | yes |
+| E4v2 | the focal loss raises macro-F1 but costs accuracy | macro-F1 up (0.662 vs 0.653), accuracy not down (0.792 vs 0.792) | no |
+| E5v2 | every model is at least 15 points lower on HPA than on setDeepLoc | 37.5–38.4 points lower | yes |
+
+### What version 2 shows
+
+- **The larger model helps on DeepLoc-like data.** On the second look it gains 3.1 points on
+  setDeepLoc and 4.6 on setHARD. The setHARD gain matches the 4.5 points Schmirler et al. 2024
+  report for 150M over 35M with the same frozen mean pooling.
+- **That gain did not carry over to the microscopy-labelled HPA set** in a way that can be told
+  apart from noise. HPA differs in three ways:
+  - its labels come from microscopy, not from curated literature;
+  - all its proteins are human;
+  - a fifth of them have several locations.
+
+  Every model loses about 38 points there, much more than the 3 points model size buys.
+- **ProtT5 (3B) remains ahead** on every HPA location except the cell membrane. Model size, at the
+  scale this laptop allows, is not the limiting factor on this kind of data.
+- **The C-terminal window did what it was designed to do.** It found 10 of the 30 peroxisomal test
+  proteins instead of 4. This confirms that the C-terminal peroxisomal signal was simply invisible to
+  mean pooling. It cost accuracy elsewhere (0.778 against 0.792 Q10), so it is a diagnostic, not a
+  better model.
+- **The focal loss cost nothing**, against expectation, and gave the best HPA hit rate (0.566). The
+  gains are small and within seed variation.
+
+### Post-hoc changes in version 2
+
+- **Model rule.** The plan's model rule was applied as written. Another long job was running on the
+  same laptop during the timing, which slowed 650M; the rule was not re-measured.
+- **MCC overflow.** After the evaluation, the per-location MCC on HPA came out impossible (values
+  above 1). On Windows, NumPy sums booleans into 32-bit integers, and the product in the MCC
+  denominator overflowed. The counts are now converted to Python integers, a unit test with large
+  counts guards against it, and the metrics were recomputed from the stored predictions
+  (`07_evaluate.py --recompute-metrics`). No prediction changed; the exact-match numbers and the main
+  claim were not affected.
+- **Version 1 rebuild.** A from-scratch rebuild of version 1 from the published repository stopped at
+  the embedding check: that step read wall time and peak memory from a log only a manual run leaves
+  behind. Without the log those two fields are now left empty. Resumed after the fix, the rebuild
+  reproduced every published figure, table, metric, prediction and trained head (see
+  *Reproducing*).
+
+### Limits of version 2
+
+- **One untouched test set** with a different label source. The comparison with the DeepLoc test set
+  is a second look.
+- **HPA's smallest classes.** HPA-clean holds 3 peroxisomal and 2 lysosomal proteins, so their scores
+  carry no weight.
+- **Macro- and micro-F1.** The label set behind DeepLoc 2.0's published values is not stated; here
+  they are computed over the eight HPA columns (in `results/v2/results_table.md`), so only exact
+  match, Jaccard and MCC are compared with the paper.
+- **Model size was set by the laptop**, not by the question: 650M and ProtT5 were out of reach.
+
 ## Reproducing
 
 ```bash
@@ -415,8 +561,9 @@ python -m venv .venv
 .venv\Scripts\python -m pip install torch==2.9.1+cpu --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
 .venv\Scripts\python -m pip install -r requirements.txt
 
-.venv\Scripts\python run_all.py                  # tables and figures from the stored outputs, seconds
-.venv\Scripts\python run_all.py --from-scratch   # download (about 25 MB of data, 167 MB of checkpoints), embedding, training, the one evaluation, everything else
+.venv\Scripts\python run_all.py                     # tables and figures of both versions from the stored outputs, seconds
+.venv\Scripts\python run_all.py --from-scratch      # version 1: download (about 25 MB of data, 167 MB of checkpoints), embedding, training, the one evaluation, everything else
+.venv\Scripts\python run_all.py --from-scratch v2   # version 2: HPA, MMseqs2, 150M embedding (about 4 hours on 16 threads), training, the one evaluation
 ```
 
 - **Reading order:** [notebook/walkthrough.ipynb](notebook/walkthrough.ipynb) walks through the
@@ -430,6 +577,13 @@ python -m venv .venv
     disk.
 - **Import order:** on Windows, `torch` must be imported before `pandas`; every script that uses
   both does so.
+- **Checked from scratch.** Version 1 was rebuilt from a fresh clone of this repository with
+  `run_all.py --from-scratch` and compared by content with `scripts/compare_rebuild.py`.
+  - Every figure and table came out byte-identical.
+  - Every metric came out with the same value, with time, speed and date fields left out.
+  - Every prediction array and every trained head came out identical.
+  - The rebuild first exposed one step that depended on a local log (see *Post-hoc changes in
+    version 2*).
 
 ## Layout
 
@@ -439,12 +593,15 @@ scripts/common.py           classes, sets, the length cut and the deletion varia
 scripts/features.py         the 95 baseline features
 scripts/reference.py        published values, with their sources
 scripts/00-14_*.py          one script per step, in order
-tests/                      length cut, deletion variants, features, DeepLoc Table 5
-results/                    metrics, predictions, training records, heads, tables, biology checks
-figures/                    fig0 (summary) to fig4, png and pdf
-docs/data-dictionary.md     every count, and where the labels come from
-docs/data-manifest.json     URL, size and SHA-256 of every downloaded file
-notebook/walkthrough.ipynb  the results in reading order, executed
+scripts/v2/                 version 2: model rule, downloads, HPA, MMseqs2, embedding, training, evaluation, tables
+scripts/compare_rebuild.py  compares a from-scratch rebuild with the stored results, by content
+tests/                      length cut, deletion variants, features, DeepLoc Table 5, HPA metrics, homology rule
+results/                    version 1 metrics, predictions, training records, heads, tables, biology checks
+results/v2/                 version 2: model choice, HPA cleaning, metrics, predictions, heads, tables
+figures/                    fig0 (summary) to fig4, png and pdf; figures/v2/ for version 2
+docs/data-dictionary.md     every count, and where the labels come from; docs/v2-data-dictionary.md for HPA
+docs/data-manifest.json     URL, size and SHA-256 of every downloaded file; docs/v2-data-manifest.json
+notebook/walkthrough.ipynb  the results of both versions in reading order, executed
 ```
 
 ## Sources
@@ -470,3 +627,7 @@ notebook/walkthrough.ipynb  the results in reading order, executed
   information. *PNAS* 2007;104:4337–4341.
 - The UniProt Consortium. UniProtKB release 2026_04, rest.uniprot.org (keywords and current
   annotation for the exploratory checks).
+- Thul PJ, Åkesson L, Wiking M, et al. A subcellular map of the human proteome. *Science*
+  2017;356:eaal3321. (The Human Protein Atlas, source of the HPA test set of version 2.)
+- Steinegger M, Söding J. MMseqs2 enables sensitive protein sequence searching for the analysis of
+  massive data sets. *Nature Biotechnology* 2017;35:1026–1028. Release 20-ae60e.

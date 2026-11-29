@@ -1,0 +1,35 @@
+{
+  "proteins": 1717,
+  "labels_per_protein": {
+    "1": 1367,
+    "2": 307,
+    "3": 43
+  },
+  "single_label_by_class": {
+    "Nucleus": 664,
+    "Cytoplasm": 263,
+    "Mitochondrion": 175,
+    "Cell.membrane": 161,
+    "Golgi.apparatus": 64,
+    "Endoplasmic.reticulum": 31,
+    "Peroxisome": 7,
+    "Lysosome/Vacuole": 2
+  },
+  "any_label_by_class": {
+    "Nucleus": 893,
+    "Cytoplasm": 562,
+    "Extracellular": 0,
+    "Mitochondrion": 196,
+    "Cell.membrane": 287,
+    "Endoplasmic.reticulum": 77,
+    "Plastid": 0,
+    "Golgi.apparatus": 86,
+    "Lysosome/Vacuole": 2,
+    "Peroxisome": 7
+  },
+  "length_median": 170,
+  "length_over_1022": 67,
+  "residues_seen_by_model": 460452,
+  "lengths_column_equals_sequence_length": 1717,
+  "identical_sequences_within": 0
+}

@@ -1,0 +1,15 @@
+{
+  "rule": "650M unless the estimate exceeds 10 h with 16 threads or the model cannot be loaded; then 150M",
+  "measured": "2026-11-29 14:34",
+  "timing_650M": {
+    "model": "esm2_t33_650M_UR50D",
+    "threads": 16,
+    "n": 30,
+    "load_seconds": 4.6,
+    "seconds_per_protein_median": 2.282,
+    "residues_to_embed": 7240968,
+    "estimated_hours": 15.94,
+    "peak_working_set_mb": 2915
+  },
+  "chosen": "esm2_t30_150M_UR50D"
+}

@@ -151,6 +151,31 @@ nc = bio["exploratory"]["nucleus_cytoplasm_errors"]
 print("errors:", nc["errors"], " correct:", nc["correct"], " keywords tested:", nc["keywords_tested"])
 pd.DataFrame(nc["significant_q_below_0.05"])[["keyword", "in_errors", "in_correct", "odds_ratio", "q"]]
 """),
+    md("""
+## 8. Version 2: a larger model and an untouched test set
+
+Version 2 followed DeepLoc 2.0: a larger frozen language model (ESM-2 150M, chosen by a timing rule
+fixed in advance), attention pooling as the primary model, a C-terminal window, a focal loss, and the
+Human Protein Atlas set of DeepLoc 2.0 as a test set that version 1 never touched, cleaned of
+proteins homologous to the training data with MMseqs2.
+"""),
+    code("""
+V2 = RES / "v2"
+choice = json.loads((V2 / "model_choice.json").read_text(encoding="utf-8"))
+hom = json.loads((V2 / "hpa_homology.json").read_text(encoding="utf-8"))
+print("650M estimated at %.1f h on %d threads -> chosen: %s" % (
+    choice["timing_650M"]["estimated_hours"], choice["timing_650M"]["threads"], choice["chosen"]))
+print("HPA proteins removed as homologs of the training data: %d; kept: %d" % (hom["removed"], hom["kept"]))
+display(Image(filename=str(FIG / "v2" / "fig_v2_summary.png")))
+"""),
+    code("""
+display(Markdown((V2 / "results_table.md").read_text(encoding="utf-8")))
+display(Markdown((V2 / "expectations.md").read_text(encoding="utf-8")))
+"""),
+    code("""
+m2 = json.loads((V2 / "final_metrics.json").read_text(encoding="utf-8"))
+m2["main_claim"]
+"""),
 ]
 
 

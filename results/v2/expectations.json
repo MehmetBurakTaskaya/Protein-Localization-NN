@@ -1,0 +1,76 @@
+{
+ "E1v2": {
+  "text": "v2 (c) beats v1 (c) on HPA-clean (95 % interval above zero)",
+  "value": {
+   "difference": 0.01063589047295771,
+   "ci95": [
+    -0.0031681375876894137,
+    0.023540393754243053
+   ],
+   "above_zero": false,
+   "differs": false
+  },
+  "held": false
+ },
+ "E2v2": {
+  "text": "v2 (c) is not worse than v2 (a) on HPA-clean (difference >= 0)",
+  "value": {
+   "difference": 0.010409594930979982,
+   "ci95": [
+    -0.00294184204571174,
+    0.024219280380176463
+   ],
+   "above_zero": false,
+   "differs": false
+  },
+  "held": true
+ },
+ "E3v2": {
+  "text": "the C-terminal window (d) raises peroxisome sensitivity over (a), setDeepLoc",
+  "value": {
+   "d": 0.3444444444444445,
+   "a": 0.14444444444444446,
+   "d_proteins": 10.333333333333336,
+   "a_proteins": 4.333333333333334
+  },
+  "held": true
+ },
+ "E4v2": {
+  "text": "focal loss raises macro-F1 and lowers Q10 / exact match against (a)",
+  "value": {
+   "setDeepLoc": {
+    "macro_f1": [
+     0.6624705294102923,
+     0.6530836355634152
+    ],
+    "q10": [
+     0.7924029330448371,
+     0.7920423127779781
+    ]
+   },
+   "hpa_clean": {
+    "macro_f1": [
+     0.26926857550898275,
+     0.26249906457271677
+    ],
+    "exact": [
+     0.41774157049106136,
+     0.4075582711020593
+    ]
+   }
+  },
+  "held_setDeepLoc": false,
+  "held_hpa_clean": false,
+  "held": false
+ },
+ "E5v2": {
+  "text": "every v2 model scores at least 15 points lower on HPA-clean (exact match) than on setDeepLoc (Q10)",
+  "value": {
+   "v2_c": 0.3840516074613712,
+   "v2_a": 0.3844840416759188,
+   "v2_d": 0.38116183052773384,
+   "v2_af": 0.37466136255377575
+  },
+  "held": true
+ }
+}
