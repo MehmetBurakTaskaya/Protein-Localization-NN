@@ -1,0 +1,414 @@
+{
+  "deeploc1": {
+    "entries": 14004,
+    "unique_accessions": 14004,
+    "accessions_listed_more_than_once": 0,
+    "extra_entries_from_repeats": 0,
+    "repeated_accession_examples": [],
+    "repeated_accessions_all_same_sequence": true,
+    "repeated_accessions_with_different_labels": 0,
+    "identical_sequence_groups": 50,
+    "identical_sequence_groups_with_conflicting_labels": 0,
+    "identical_sequence_groups_spanning_train_and_test": 0,
+    "flags": {
+      "test": 2773,
+      "(none)": 11231
+    },
+    "test_entries": 2773,
+    "test_unique_accessions": 2773,
+    "train_entries": 11231,
+    "train_unique_accessions": 11231,
+    "labels": [
+      "Cell.membrane",
+      "Cytoplasm",
+      "Cytoplasm-Nucleus",
+      "Endoplasmic.reticulum",
+      "Extracellular",
+      "Golgi.apparatus",
+      "Lysosome/Vacuole",
+      "Mitochondrion",
+      "Nucleus",
+      "Peroxisome",
+      "Plastid"
+    ],
+    "per_class_entries": {
+      "Nucleus": 4043,
+      "Cytoplasm": 2542,
+      "Extracellular": 1973,
+      "Mitochondrion": 1510,
+      "Cell.membrane": 1340,
+      "Endoplasmic.reticulum": 862,
+      "Plastid": 757,
+      "Golgi.apparatus": 356,
+      "Lysosome/Vacuole": 321,
+      "Peroxisome": 154,
+      "Cytoplasm-Nucleus": 146
+    },
+    "per_class_unique_accessions": {
+      "Nucleus": 4043,
+      "Cytoplasm": 2542,
+      "Extracellular": 1973,
+      "Mitochondrion": 1510,
+      "Cell.membrane": 1340,
+      "Endoplasmic.reticulum": 862,
+      "Plastid": 757,
+      "Golgi.apparatus": 356,
+      "Lysosome/Vacuole": 321,
+      "Peroxisome": 154,
+      "Cytoplasm-Nucleus": 146
+    },
+    "per_class_paper_table1": {
+      "Nucleus": 4043,
+      "Cytoplasm": 2542,
+      "Extracellular": 1973,
+      "Mitochondrion": 1510,
+      "Cell.membrane": 1340,
+      "Endoplasmic.reticulum": 862,
+      "Plastid": 757,
+      "Golgi.apparatus": 356,
+      "Lysosome/Vacuole": 321,
+      "Peroxisome": 154
+    },
+    "per_class_test": {
+      "Nucleus": 808,
+      "Cytoplasm": 508,
+      "Extracellular": 393,
+      "Mitochondrion": 302,
+      "Cell.membrane": 273,
+      "Endoplasmic.reticulum": 173,
+      "Plastid": 152,
+      "Golgi.apparatus": 70,
+      "Lysosome/Vacuole": 64,
+      "Peroxisome": 30
+    },
+    "membrane_flag": {
+      "M": 3553,
+      "U": 5342,
+      "S": 5109
+    },
+    "membrane_flag_test": {
+      "M": 743,
+      "S": 1006,
+      "U": 1024
+    },
+    "empty_label": 0,
+    "non_standard_residues": {
+      "X": 76,
+      "U": 30,
+      "Z": 4,
+      "B": 2
+    },
+    "sequences_with_non_standard_residues": 34,
+    "length_all": {
+      "n": 14004,
+      "mean": 522.4,
+      "min_p5_p25_median_p75_p95_max": [
+        40,
+        87,
+        249,
+        421,
+        649,
+        1288,
+        13100
+      ],
+      "over_1000": 1386,
+      "over_1022": 1306,
+      "total_residues": 7316273,
+      "residues_after_cut_at_1022": 6645313
+    },
+    "length_by_class_median": {
+      "Cell.membrane": 530,
+      "Cytoplasm-Nucleus": 500,
+      "Cytoplasm": 482,
+      "Endoplasmic.reticulum": 408,
+      "Golgi.apparatus": 460,
+      "Lysosome/Vacuole": 478,
+      "Mitochondrion": 336,
+      "Nucleus": 489,
+      "Peroxisome": 406,
+      "Plastid": 373,
+      "Extracellular": 179
+    }
+  },
+  "light_attention": {
+    "train": {
+      "entries": 9503,
+      "unique_accessions": 9503,
+      "found_in_deeploc1": 9503,
+      "flagged_test_in_deeploc1": 0,
+      "same_sequence_as_deeploc1": 9503,
+      "same_label_as_deeploc1": 9503,
+      "per_class": {
+        "Nucleus": 2752,
+        "Cytoplasm": 1740,
+        "Extracellular": 1322,
+        "Mitochondrion": 1003,
+        "Cell.membrane": 906,
+        "Endoplasmic.reticulum": 594,
+        "Plastid": 511,
+        "Golgi.apparatus": 238,
+        "Lysosome/Vacuole": 214,
+        "Cytoplasm-Nucleus": 122,
+        "Peroxisome": 101
+      },
+      "length": {
+        "n": 9503,
+        "mean": 518.4,
+        "min_p5_p25_median_p75_p95_max": [
+          40,
+          87,
+          249,
+          421,
+          646,
+          1267,
+          6620
+        ],
+        "over_1000": 894,
+        "over_1022": 839,
+        "total_residues": 4926536,
+        "residues_after_cut_at_1022": 4494851
+      }
+    },
+    "val": {
+      "entries": 1678,
+      "unique_accessions": 1678,
+      "found_in_deeploc1": 1678,
+      "flagged_test_in_deeploc1": 0,
+      "same_sequence_as_deeploc1": 1678,
+      "same_label_as_deeploc1": 1678,
+      "per_class": {
+        "Nucleus": 476,
+        "Cytoplasm": 276,
+        "Extracellular": 243,
+        "Mitochondrion": 200,
+        "Cell.membrane": 161,
+        "Endoplasmic.reticulum": 95,
+        "Plastid": 91,
+        "Golgi.apparatus": 48,
+        "Lysosome/Vacuole": 42,
+        "Cytoplasm-Nucleus": 23,
+        "Peroxisome": 23
+      },
+      "length": {
+        "n": 1678,
+        "mean": 526.5,
+        "min_p5_p25_median_p75_p95_max": [
+          42,
+          83,
+          246,
+          418,
+          636,
+          1323,
+          13100
+        ],
+        "over_1000": 165,
+        "over_1022": 156,
+        "total_residues": 883439,
+        "residues_after_cut_at_1022": 787702
+      }
+    },
+    "test": {
+      "entries": 2768,
+      "unique_accessions": 2768,
+      "found_in_deeploc1": 2768,
+      "flagged_test_in_deeploc1": 2768,
+      "same_sequence_as_deeploc1": 2768,
+      "same_label_as_deeploc1": 2768,
+      "per_class": {
+        "Nucleus": 806,
+        "Cytoplasm": 505,
+        "Extracellular": 393,
+        "Mitochondrion": 302,
+        "Cell.membrane": 273,
+        "Endoplasmic.reticulum": 173,
+        "Plastid": 152,
+        "Golgi.apparatus": 70,
+        "Lysosome/Vacuole": 64,
+        "Peroxisome": 30
+      },
+      "length": {
+        "n": 2768,
+        "mean": 539.9,
+        "min_p5_p25_median_p75_p95_max": [
+          40,
+          99,
+          254,
+          429,
+          675,
+          1369,
+          5654
+        ],
+        "over_1000": 327,
+        "over_1022": 311,
+        "total_residues": 1494308,
+        "residues_after_cut_at_1022": 1350770
+      }
+    },
+    "train_val_accession_overlap": 0,
+    "trainval_test_accession_overlap": 0,
+    "deeploc1_accessions_not_in_any_la_file": 55,
+    "missing_by_flag": {
+      "(none)": 50,
+      "test": 5
+    },
+    "missing_by_class": {
+      "Cytoplasm": 21,
+      "Extracellular": 15,
+      "Nucleus": 9,
+      "Mitochondrion": 5,
+      "Plastid": 3,
+      "Cytoplasm-Nucleus": 1,
+      "Lysosome/Vacuole": 1
+    },
+    "missing_length": {
+      "n": 55,
+      "mean": 218.0,
+      "min_p5_p25_median_p75_p95_max": [
+        42,
+        60,
+        92,
+        165,
+        326,
+        443,
+        977
+      ],
+      "over_1000": 0,
+      "over_1022": 0,
+      "total_residues": 11990,
+      "residues_after_cut_at_1022": 11990
+    },
+    "test_vs_deeploc1_test": {
+      "deeploc1_test_not_in_la_test": [
+        "P0CX31",
+        "P0CX82",
+        "P0CX84",
+        "P61964",
+        "Q9Y294"
+      ]
+    }
+  },
+  "setHARD": {
+    "entries": 490,
+    "unique_accessions": 490,
+    "accessions_also_in_deeploc1": 0,
+    "sequences_also_in_deeploc1": 0,
+    "flags": {
+      "new_test_set": 490
+    },
+    "per_class": {
+      "Cytoplasm": 117,
+      "Nucleus": 99,
+      "Cell.membrane": 98,
+      "Extracellular": 92,
+      "Endoplasmic.reticulum": 34,
+      "Golgi.apparatus": 13,
+      "Lysosome/Vacuole": 13,
+      "Plastid": 11,
+      "Mitochondrion": 10,
+      "Peroxisome": 3
+    },
+    "membrane_flag": {
+      "U": 490
+    },
+    "length": {
+      "n": 490,
+      "mean": 526.7,
+      "min_p5_p25_median_p75_p95_max": [
+        52,
+        100,
+        203,
+        367,
+        663,
+        1473,
+        5495
+      ],
+      "over_1000": 60,
+      "over_1022": 58,
+      "total_residues": 258091,
+      "residues_after_cut_at_1022": 223725
+    }
+  },
+  "sorting_signals": {
+    "rows": 1874,
+    "columns": [
+      "ACC",
+      "AnnotEncoded",
+      "Kingdom",
+      "Sequence",
+      "Types"
+    ],
+    "annotation_length_equals_sequence_length": 1874,
+    "types": {
+      "SP": 1011,
+      "TM": 258,
+      "MT": 242,
+      "NLS": 148,
+      "PTS": 127,
+      "GPI": 117,
+      "NES": 100,
+      "CH": 90,
+      "TH": 42
+    },
+    "kingdom": {
+      "Metazoa": 1346,
+      "Viridiplantae": 292,
+      "Fungi": 215,
+      "Other": 21
+    },
+    "codes_seen": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "code_cooccurs_with_type": {
+      "1": {
+        "SP": 1011,
+        "TM": 217,
+        "GPI": 25
+      },
+      "2": {
+        "TM": 258,
+        "SP": 217,
+        "MT": 6
+      },
+      "3": {
+        "MT": 242,
+        "TM": 6
+      },
+      "4": {
+        "CH": 90
+      },
+      "5": {
+        "TH": 42
+      },
+      "6": {
+        "NLS": 148,
+        "NES": 17
+      },
+      "7": {
+        "NES": 100,
+        "NLS": 17
+      },
+      "8": {
+        "PTS": 127,
+        "SP": 2,
+        "TM": 1
+      },
+      "9": {
+        "GPI": 117,
+        "SP": 25
+      }
+    },
+    "accessions_in_deeploc1_test": 189,
+    "accessions_in_deeploc1_train": 791,
+    "accessions_not_in_deeploc1": 894,
+    "same_sequence_in_deeploc1_test": 186
+  }
+}

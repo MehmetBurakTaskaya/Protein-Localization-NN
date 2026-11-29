@@ -1,0 +1,54 @@
+{
+  "retrieved": "2026-11-29",
+  "files": [
+    {
+      "path": "deeploc1/deeploc_data.fasta",
+      "url": "https://services.healthtech.dtu.dk/services/DeepLoc-1.0/deeploc_data.fasta",
+      "bytes": 7650134,
+      "sha256": "ea5b052662dd580d56fab3bf7ebb43bbc215feb96308d45b66a96675874c1f2b",
+      "why": "DeepLoc 1.0 dataset with the official test flag"
+    },
+    {
+      "path": "light_attention/deeploc_complete_dataset.fasta",
+      "url": "https://raw.githubusercontent.com/HannesStark/protein-localization/7b0be1e64a91db8ad1a8feae994a4d09aa9d7b1b/data_files/deeploc_complete_dataset.fasta",
+      "bytes": 7650134,
+      "sha256": "ea5b052662dd580d56fab3bf7ebb43bbc215feb96308d45b66a96675874c1f2b",
+      "why": "light-attention copy of the DeepLoc dataset, to compare with the DTU file"
+    },
+    {
+      "path": "light_attention/deeploc_our_train_set.fasta",
+      "url": "https://raw.githubusercontent.com/HannesStark/protein-localization/7b0be1e64a91db8ad1a8feae994a4d09aa9d7b1b/data_files/deeploc_our_train_set.fasta",
+      "bytes": 5221092,
+      "sha256": "bfa8c96d7c06e5348e158814f3cf4830f011b0fe9c0c496ed36ebabd8c92a659",
+      "why": "training part of the published homology-aware train/validation split"
+    },
+    {
+      "path": "light_attention/deeploc_our_val_set.fasta",
+      "url": "https://raw.githubusercontent.com/HannesStark/protein-localization/7b0be1e64a91db8ad1a8feae994a4d09aa9d7b1b/data_files/deeploc_our_val_set.fasta",
+      "bytes": 935779,
+      "sha256": "5fddf9a7c076c7a0c34e46bdf8a530fddb8cd17a54b28d8e7ebcf3d4fbbf77d6",
+      "why": "validation part of the same split"
+    },
+    {
+      "path": "light_attention/deeploc_test_set.fasta",
+      "url": "https://raw.githubusercontent.com/HannesStark/protein-localization/7b0be1e64a91db8ad1a8feae994a4d09aa9d7b1b/data_files/deeploc_test_set.fasta",
+      "bytes": 1594743,
+      "sha256": "b4d4fb4dbf53e87fb1bff9cbad41919c7c1f2615299a0dd50ecb5a4d002b4b6a",
+      "why": "the DeepLoc test set as used by light attention"
+    },
+    {
+      "path": "light_attention/setHARD.fasta",
+      "url": "https://raw.githubusercontent.com/HannesStark/protein-localization/7b0be1e64a91db8ad1a8feae994a4d09aa9d7b1b/data_files/setHARD.fasta",
+      "bytes": 276477,
+      "sha256": "a6522e6bd9a36acfd1932851b4d7ed855981586bddd835441886a40413eeb908",
+      "why": "setHARD, a second test set with <=20% identity to everything else"
+    },
+    {
+      "path": "deeploc2/SortingSignalsSwissprot.csv",
+      "url": "https://services.healthtech.dtu.dk/services/DeepLoc-2.0/data/SortingSignalsSwissprot.csv",
+      "bytes": 1696094,
+      "sha256": "97338dbec94305d60b8f28d0a89386966ba5345f349fd9e1446572b6644d5ede",
+      "why": "experimentally annotated sorting-signal positions (biology checks only)"
+    }
+  ]
+}

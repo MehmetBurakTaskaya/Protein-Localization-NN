@@ -1,0 +1,25 @@
+# Raw downloads are not versioned; scripts/01_download_data.py fetches them and checks
+# their sizes and SHA-256 sums against docs/data-manifest.json.
+data/raw/
+
+# Per-residue embeddings are several GB; scripts/04_embed.py recomputes them.
+data/embeddings/
+
+# Model checkpoints are fetched from the Hugging Face Hub at a pinned revision.
+models/
+
+# Local environment
+.venv/
+
+# Logs
+logs/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+
+# OS
+Thumbs.db
+desktop.ini
