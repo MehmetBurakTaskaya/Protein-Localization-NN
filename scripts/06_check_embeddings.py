@@ -86,23 +86,26 @@ def main():
     if not (mom["sd"] > 0).all():
         raise SystemExit("a dimension has zero sd over the training residues")
 
+    # Wall time and peak memory are read from the embedding log when there is one; a run through
+    # run_all.py keeps no such log, and these fields are then left empty.
     peaks, inv = [], []
-    with open(args.log, encoding="utf-8", errors="replace") as fh:
-        for line in fh:
-            m = re.search(r"peak\s+(\d+) MB", line)
-            if m:
-                peaks.append(int(m.group(1)))
-            m = re.search(r"after ([\d.]+) min", line)
-            if m:
-                inv.append(float(m.group(1)))
+    if os.path.exists(args.log):
+        with open(args.log, encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                m = re.search(r"peak\s+(\d+) MB", line)
+                if m:
+                    peaks.append(int(m.group(1)))
+                m = re.search(r"after ([\d.]+) min", line)
+                if m:
+                    inv.append(float(m.group(1)))
     report.update({
         "threads": 8,
         "compute_minutes_in_shards": summary["compute_minutes"],
-        "wall_minutes": round(sum(inv), 1),
-        "invocations": len(inv),
+        "wall_minutes": round(sum(inv), 1) if inv else None,
+        "invocations": len(inv) if inv else None,
         "residues": summary["residues"],
         "residues_per_second": round(summary["residues"] / (summary["compute_minutes"] * 60)),
-        "peak_working_set_mb": max(peaks),
+        "peak_working_set_mb": max(peaks) if peaks else None,
         "disk_gb": summary["disk_gb"],
         "train_residues_in_moments": int(mom["count"]),
         "train_residue_sd_min_max": [float(mom["sd"].min()), float(mom["sd"].max())],
