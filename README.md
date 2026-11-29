@@ -1,6 +1,6 @@
 # Is a protein's location written in its sequence? Subcellular localization from frozen ESM-2 embeddings
 
-![Summary: a 35M-parameter ESM-2 model with a small classifier comes within two points of DeepLoc; deleting the first 30 residues removes mitochondrial and plastid recognition; the attention head concentrates on annotated targeting signals but not on the peroxisomal one](figures/fig0_summary.png)
+![Summary: a 35M-parameter ESM-2 model with a small classifier comes within two points of DeepLoc; deleting the first 30 residues removes mitochondrial and plastid recognition; the attention head concentrates on annotated targeting signals but not on the peroxisomal one; version 2, with a four times larger model, scores higher on the DeepLoc test set but not measurably higher on the untouched HPA set](figures/fig0_summary.png)
 
 **[Version 2](#version-2)**, inspired by DeepLoc 2.0, used a four times larger ESM-2 model (150M) and
 added an untouched test set from the Human Protein Atlas. On the DeepLoc test set it reached 0.802,

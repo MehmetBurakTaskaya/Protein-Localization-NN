@@ -73,8 +73,9 @@ def fig0(m, bio):
     test = m["jobs"]["test"]
     ref, la = m["reference"]["deeploc_test"], m["reference"]["light_attention_prott5"]
     boot = test["bootstrap"]["b_minus_a"]
-    fig, (a1, a2, a3) = plt.subplots(1, 3, figsize=(13.6, 4.0),
-                                     gridspec_kw={"width_ratios": [1.15, 1, 1]})
+    fig, axes = plt.subplots(2, 2, figsize=(12.4, 7.8),
+                             gridspec_kw={"hspace": 0.68, "wspace": 0.75})
+    (a1, a2), (a3, a4) = axes
 
     rows = [("Baseline: logistic regression,\n95 sequence features",
              test["models"]["logreg"]["q10"], 0.0, ORANGE),
@@ -162,8 +163,46 @@ def fig0(m, bio):
     sens_per = abl["per_class"]["Peroxisome"]["sens_full"]
     footnote(a3, "Pooling (c), 186 test proteins with mapped signals. The\nperoxisomal signal "
                  "is not used: %.0f of 30 peroxisomal proteins found." % (sens_per * 30))
-    fig.tight_layout(w_pad=2.5)
+    version2_panel(a4, test)
+    fig.subplots_adjust(left=0.19, right=0.97, top=0.95, bottom=0.12)
     save(fig, "fig0_summary")
+
+
+def version2_panel(ax, test_v1):
+    """Version 1 against version 2 (ESM-2 150M), both with attention pooling."""
+    path = os.path.join(RES, "v2", "final_metrics.json")
+    if not os.path.exists(path):
+        ax.set_visible(False)
+        return
+    m2 = json.load(open(path, encoding="utf-8"))
+    size = m2["model"].split("_")[2]
+    deep = [(test_v1["seed_summary"]["c"]["q10"], "v1 · 35M", ORANGE, "s"),
+            (m2["jobs"]["test"]["seed_summary"]["v2_c"]["q10"], "v2 · %s" % size, BLUE, "o")]
+    hpa = m2["jobs"]["hpa"]["clean"]["seed_summary"]
+    new = [(hpa["v1_c"]["exact_match"], "v1 · 35M", ORANGE, "s"),
+           (hpa["v2_c"]["exact_match"], "v2 · %s" % size, BLUE, "o")]
+    ax.grid(True, axis="x")
+    labels = []
+    for y, (s, lab, col, mk) in zip([0, 1, 3, 4], deep + new):
+        ax.errorbar(s["mean"], y, xerr=s["sd"], fmt=mk, color=col, ms=7, capsize=3, zorder=3,
+                    mec=SURFACE, mew=1.2)
+        ax.text(s["mean"] + 0.02, y, "%.3f" % s["mean"], color=INK2, fontsize=8.5, va="center")
+        labels.append(lab)
+    ax.plot([0.7797, 0.7797], [-0.5, 1.5], color=MUTED, linewidth=0.9, linestyle=(0, (3, 3)))
+    ax.text(0.7797, -0.62, "DeepLoc 0.780", color=MUTED, fontsize=7.5, ha="center", va="bottom",
+            bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1.0))
+    ax.text(0.33, -0.95, "DeepLoc test set (seen in v1): Q10", color=INK, fontsize=8.5,
+            va="center")
+    ax.text(0.33, 2.15, "Untouched HPA set: exact match", color=INK, fontsize=8.5, va="center")
+    ax.set_yticks([0, 1, 3, 4], labels)
+    ax.set_ylim(4.6, -1.3)
+    ax.set_xlim(0.33, 0.9)
+    ax.tick_params(axis="y", length=0)
+    ax.set_xlabel("Score, attention pooling, mean of 3 seeds")
+    ax.set_title("Version 2: a four times larger model", pad=8)
+    b = m2["jobs"]["hpa"]["clean"]["bootstrap"]["v2_c_minus_v1_c"]
+    footnote(ax, "Better on data seen before; on the untouched set\nv2 − v1 = %+.3f [%+.3f, %+.3f], "
+                 "within noise." % (b["difference"], b["ci95"][0], b["ci95"][1]))
 
 
 def fig1(m, bio, splits):
