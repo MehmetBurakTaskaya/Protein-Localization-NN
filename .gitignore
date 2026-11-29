@@ -12,6 +12,7 @@ data/embeddings/
 # Per-epoch training checkpoints, deleted when a run finishes.
 data/checkpoints/
 data/timing_scratch/
+data/evaluation_rehearsal/
 
 # Model checkpoints are fetched from the Hugging Face Hub at a pinned revision.
 # (Root only: results/models/ holds the small fitted heads and is versioned.)
