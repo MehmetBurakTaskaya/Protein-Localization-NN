@@ -1,0 +1,14 @@
+{
+  "retrieved": "2026-11-29",
+  "uniprot_release": "2026_04",
+  "release_date": "04-November-2026",
+  "requested": 2919,
+  "found": 2916,
+  "found_via_secondary_accession": {},
+  "not_found": [
+    "Q9P0W5",
+    "Q9UTS8",
+    "Q9UTM3"
+  ],
+  "bytes_downloaded": 1420874
+}

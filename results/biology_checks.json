@@ -1,0 +1,823 @@
+{
+ "model": "primary (b), mean of 3 seeds unless stated",
+ "expectations": {
+  "E1": {
+   "test": "Nucleus-Cytoplasm is the largest off-diagonal pair (both directions)",
+   "top_pairs": [
+    [
+     "Nucleus / Cytoplasm",
+     224.0
+    ],
+    [
+     "Cell.membrane / Endoplasmic.reticulum",
+     55.0
+    ],
+    [
+     "Cytoplasm / Cell.membrane",
+     33.3
+    ],
+    [
+     "Cytoplasm / Mitochondrion",
+     28.0
+    ]
+   ],
+   "held": true
+  },
+  "E2": {
+   "test": "share of misclassified secretory-pathway proteins that land in another secretory class > 0.5",
+   "errors": 283.3,
+   "to_other_secretory": 182.0,
+   "share": 0.642,
+   "held": true
+  },
+  "E3": {
+   "test": "observed Mitochondrion<->Plastid errors / expected from class sizes > 1",
+   "observed": 13.67,
+   "expected": 5.05,
+   "ratio": 2.71,
+   "held": true
+  },
+  "E4": {
+   "test": "the three lowest F1 are exactly Golgi, Lysosome/Vacuole, Peroxisome",
+   "lowest_three": [
+    [
+     "Lysosome/Vacuole",
+     0.235
+    ],
+    [
+     "Peroxisome",
+     0.239
+    ],
+    [
+     "Golgi.apparatus",
+     0.433
+    ]
+   ],
+   "held": true
+  },
+  "E5": {
+   "test": "N-specific loss (sens M30 - sens N30) of each of Mitochondrion, Plastid, Extracellular, ER exceeds that of Nucleus and of Cytoplasm",
+   "n_specific_loss": {
+    "Mitochondrion": 0.4603,
+    "Plastid": 0.4342,
+    "Extracellular": 0.2782,
+    "Golgi.apparatus": 0.2095,
+    "Endoplasmic.reticulum": 0.0867,
+    "Nucleus": 0.0722,
+    "Cell.membrane": 0.0488,
+    "Lysosome/Vacuole": 0.026,
+    "Peroxisome": 0.0222,
+    "Cytoplasm": -0.0584
+   },
+   "held": true,
+   "the_four_are_the_top_four": false
+  },
+  "E6": {
+   "test": "Peroxisome: loss after C30 > loss after N30",
+   "loss_C30": 0.0333,
+   "loss_N30": 0.0778,
+   "proteins_lost_C30": 1.0,
+   "proteins_lost_N30": 2.3,
+   "n": 30,
+   "held": false
+  },
+  "E7": {
+   "test": "median attention enrichment in SP, MT and CH regions > 1",
+   "proteins_with_annotation": 186,
+   "per_type": {
+    "SP": {
+     "n": 91,
+     "median_ratio": 3.25,
+     "share_above_1": 0.857
+    },
+    "MT": {
+     "n": 27,
+     "median_ratio": 7.44,
+     "share_above_1": 1.0
+    },
+    "TM": {
+     "n": 19,
+     "median_ratio": 5.98,
+     "share_above_1": 0.947
+    },
+    "NLS": {
+     "n": 16,
+     "median_ratio": 15.14,
+     "share_above_1": 0.875
+    },
+    "TH": {
+     "n": 15,
+     "median_ratio": 3.25,
+     "share_above_1": 1.0
+    },
+    "PTS": {
+     "n": 14,
+     "median_ratio": 0.61,
+     "share_above_1": 0.214
+    },
+    "CH": {
+     "n": 11,
+     "median_ratio": 2.97,
+     "share_above_1": 1.0
+    },
+    "GPI": {
+     "n": 8,
+     "median_ratio": 4.54,
+     "share_above_1": 1.0
+    },
+    "NES": {
+     "n": 2,
+     "median_ratio": 0.35,
+     "share_above_1": 0.0
+    }
+   },
+   "held": {
+    "SP": true,
+    "MT": true,
+    "CH": true
+   }
+  },
+  "E8": {
+   "test": "Spearman rho of per-class F1 against training class size > 0",
+   "rho": 0.6,
+   "p": 0.0667,
+   "points": {
+    "Nucleus": [
+     2752,
+     0.828
+    ],
+    "Cytoplasm": [
+     1740,
+     0.646
+    ],
+    "Extracellular": [
+     1322,
+     0.902
+    ],
+    "Mitochondrion": [
+     1003,
+     0.854
+    ],
+    "Cell.membrane": [
+     906,
+     0.716
+    ],
+    "Endoplasmic.reticulum": [
+     594,
+     0.531
+    ],
+    "Plastid": [
+     511,
+     0.913
+    ],
+    "Golgi.apparatus": [
+     238,
+     0.433
+    ],
+    "Lysosome/Vacuole": [
+     214,
+     0.235
+    ],
+    "Peroxisome": [
+     101,
+     0.239
+    ]
+   },
+   "held": true
+  }
+ },
+ "secondary": {
+  "ablation": {
+   "b": {
+    "q10": {
+     "N30": 0.6081,
+     "M30": 0.7482,
+     "C30": 0.7423,
+     "full": 0.7608
+    },
+    "per_class": {
+     "Nucleus": {
+      "sens_full": 0.8622,
+      "loss_N30": 0.0631,
+      "loss_M30": -0.0091,
+      "loss_C30": 0.0144,
+      "n_specific_loss": 0.0722
+     },
+     "Cytoplasm": {
+      "sens_full": 0.6608,
+      "loss_N30": -0.0282,
+      "loss_M30": 0.0302,
+      "loss_C30": 0.019,
+      "n_specific_loss": -0.0584
+     },
+     "Extracellular": {
+      "sens_full": 0.9245,
+      "loss_N30": 0.3121,
+      "loss_M30": 0.0339,
+      "loss_C30": 0.0119,
+      "n_specific_loss": 0.2782
+     },
+     "Mitochondrion": {
+      "sens_full": 0.8091,
+      "loss_N30": 0.4713,
+      "loss_M30": 0.011,
+      "loss_C30": -0.0044,
+      "n_specific_loss": 0.4603
+     },
+     "Cell.membrane": {
+      "sens_full": 0.7253,
+      "loss_N30": 0.072,
+      "loss_M30": 0.0232,
+      "loss_C30": 0.0305,
+      "n_specific_loss": 0.0488
+     },
+     "Endoplasmic.reticulum": {
+      "sens_full": 0.5453,
+      "loss_N30": 0.0771,
+      "loss_M30": -0.0096,
+      "loss_C30": 0.0173,
+      "n_specific_loss": 0.0867
+     },
+     "Plastid": {
+      "sens_full": 0.9145,
+      "loss_N30": 0.443,
+      "loss_M30": 0.0088,
+      "loss_C30": 0.0965,
+      "n_specific_loss": 0.4342
+     },
+     "Golgi.apparatus": {
+      "sens_full": 0.3333,
+      "loss_N30": 0.2333,
+      "loss_M30": 0.0238,
+      "loss_C30": -0.0048,
+      "n_specific_loss": 0.2095
+     },
+     "Lysosome/Vacuole": {
+      "sens_full": 0.1667,
+      "loss_N30": 0.0417,
+      "loss_M30": 0.0156,
+      "loss_C30": 0.0,
+      "n_specific_loss": 0.026
+     },
+     "Peroxisome": {
+      "sens_full": 0.1444,
+      "loss_N30": 0.0778,
+      "loss_M30": 0.0556,
+      "loss_C30": 0.0333,
+      "n_specific_loss": 0.0222
+     }
+    }
+   },
+   "a": {
+    "q10": {
+     "N30": 0.6564,
+     "M30": 0.7417,
+     "C30": 0.7443,
+     "full": 0.7589
+    },
+    "per_class": {
+     "Nucleus": {
+      "sens_full": 0.8634,
+      "loss_N30": 0.019,
+      "loss_M30": 0.0083,
+      "loss_C30": 0.0149,
+      "n_specific_loss": 0.0107
+     },
+     "Cytoplasm": {
+      "sens_full": 0.6713,
+      "loss_N30": 0.0026,
+      "loss_M30": 0.0151,
+      "loss_C30": 0.0052,
+      "n_specific_loss": -0.0125
+     },
+     "Extracellular": {
+      "sens_full": 0.9457,
+      "loss_N30": 0.268,
+      "loss_M30": 0.0348,
+      "loss_C30": 0.0212,
+      "n_specific_loss": 0.2332
+     },
+     "Mitochondrion": {
+      "sens_full": 0.7671,
+      "loss_N30": 0.3079,
+      "loss_M30": 0.0022,
+      "loss_C30": -0.021,
+      "n_specific_loss": 0.3057
+     },
+     "Cell.membrane": {
+      "sens_full": 0.7582,
+      "loss_N30": 0.0317,
+      "loss_M30": 0.044,
+      "loss_C30": 0.0281,
+      "n_specific_loss": -0.0122
+     },
+     "Endoplasmic.reticulum": {
+      "sens_full": 0.5164,
+      "loss_N30": -0.0135,
+      "loss_M30": -0.0135,
+      "loss_C30": -0.0058,
+      "n_specific_loss": 0.0
+     },
+     "Plastid": {
+      "sens_full": 0.8531,
+      "loss_N30": 0.4123,
+      "loss_M30": 0.0154,
+      "loss_C30": 0.0987,
+      "n_specific_loss": 0.3969
+     },
+     "Golgi.apparatus": {
+      "sens_full": 0.2762,
+      "loss_N30": 0.0381,
+      "loss_M30": 0.0524,
+      "loss_C30": 0.0,
+      "n_specific_loss": -0.0143
+     },
+     "Lysosome/Vacuole": {
+      "sens_full": 0.1979,
+      "loss_N30": -0.0417,
+      "loss_M30": 0.0208,
+      "loss_C30": 0.0104,
+      "n_specific_loss": -0.0625
+     },
+     "Peroxisome": {
+      "sens_full": 0.1444,
+      "loss_N30": 0.0,
+      "loss_M30": 0.0667,
+      "loss_C30": 0.0444,
+      "n_specific_loss": -0.0667
+     }
+    }
+   },
+   "c": {
+    "q10": {
+     "N30": 0.6468,
+     "M30": 0.756,
+     "C30": 0.7472,
+     "full": 0.7714
+    },
+    "per_class": {
+     "Nucleus": {
+      "sens_full": 0.8775,
+      "loss_N30": 0.0206,
+      "loss_M30": 0.0017,
+      "loss_C30": 0.0124,
+      "n_specific_loss": 0.019
+     },
+     "Cytoplasm": {
+      "sens_full": 0.666,
+      "loss_N30": -0.0039,
+      "loss_M30": 0.0151,
+      "loss_C30": 0.0125,
+      "n_specific_loss": -0.019
+     },
+     "Extracellular": {
+      "sens_full": 0.9321,
+      "loss_N30": 0.2858,
+      "loss_M30": 0.056,
+      "loss_C30": 0.017,
+      "n_specific_loss": 0.2299
+     },
+     "Mitochondrion": {
+      "sens_full": 0.8091,
+      "loss_N30": 0.4106,
+      "loss_M30": 0.0,
+      "loss_C30": -0.0121,
+      "n_specific_loss": 0.4106
+     },
+     "Cell.membrane": {
+      "sens_full": 0.7717,
+      "loss_N30": 0.0488,
+      "loss_M30": 0.0293,
+      "loss_C30": 0.0623,
+      "n_specific_loss": 0.0195
+     },
+     "Endoplasmic.reticulum": {
+      "sens_full": 0.5626,
+      "loss_N30": 0.0501,
+      "loss_M30": -0.0173,
+      "loss_C30": 0.0501,
+      "n_specific_loss": 0.0674
+     },
+     "Plastid": {
+      "sens_full": 0.8969,
+      "loss_N30": 0.3618,
+      "loss_M30": 0.0307,
+      "loss_C30": 0.114,
+      "n_specific_loss": 0.3311
+     },
+     "Golgi.apparatus": {
+      "sens_full": 0.3524,
+      "loss_N30": 0.2381,
+      "loss_M30": 0.0048,
+      "loss_C30": 0.0095,
+      "n_specific_loss": 0.2333
+     },
+     "Lysosome/Vacuole": {
+      "sens_full": 0.151,
+      "loss_N30": 0.0156,
+      "loss_M30": 0.0156,
+      "loss_C30": 0.0365,
+      "n_specific_loss": 0.0
+     },
+     "Peroxisome": {
+      "sens_full": 0.0778,
+      "loss_N30": -0.0111,
+      "loss_M30": 0.0222,
+      "loss_C30": 0.0556,
+      "n_specific_loss": -0.0333
+     }
+    }
+   },
+   "logreg": {
+    "q10": {
+     "N30": 0.4551,
+     "M30": 0.5774,
+     "C30": 0.568,
+     "full": 0.5871
+    },
+    "per_class": {
+     "Nucleus": {
+      "sens_full": 0.7587,
+      "loss_N30": 0.0099,
+      "loss_M30": -0.0087,
+      "loss_C30": 0.0062,
+      "n_specific_loss": 0.0186
+     },
+     "Cytoplasm": {
+      "sens_full": 0.3406,
+      "loss_N30": 0.0157,
+      "loss_M30": 0.0118,
+      "loss_C30": 0.0,
+      "n_specific_loss": 0.0039
+     },
+     "Extracellular": {
+      "sens_full": 0.7303,
+      "loss_N30": 0.4402,
+      "loss_M30": 0.0331,
+      "loss_C30": 0.0687,
+      "n_specific_loss": 0.4071
+     },
+     "Mitochondrion": {
+      "sens_full": 0.649,
+      "loss_N30": 0.4205,
+      "loss_M30": 0.0099,
+      "loss_C30": 0.0066,
+      "n_specific_loss": 0.4106
+     },
+     "Cell.membrane": {
+      "sens_full": 0.652,
+      "loss_N30": 0.1099,
+      "loss_M30": 0.033,
+      "loss_C30": 0.0513,
+      "n_specific_loss": 0.0769
+     },
+     "Endoplasmic.reticulum": {
+      "sens_full": 0.3699,
+      "loss_N30": -0.0694,
+      "loss_M30": 0.0173,
+      "loss_C30": 0.0116,
+      "n_specific_loss": -0.0867
+     },
+     "Plastid": {
+      "sens_full": 0.6974,
+      "loss_N30": 0.1908,
+      "loss_M30": 0.0,
+      "loss_C30": 0.0132,
+      "n_specific_loss": 0.1908
+     },
+     "Golgi.apparatus": {
+      "sens_full": 0.0143,
+      "loss_N30": 0.0143,
+      "loss_M30": 0.0,
+      "loss_C30": 0.0,
+      "n_specific_loss": 0.0143
+     },
+     "Lysosome/Vacuole": {
+      "sens_full": 0.1562,
+      "loss_N30": 0.0312,
+      "loss_M30": 0.0,
+      "loss_C30": 0.0156,
+      "n_specific_loss": 0.0312
+     },
+     "Peroxisome": {
+      "sens_full": 0.0,
+      "loss_N30": 0.0,
+      "loss_M30": 0.0,
+      "loss_C30": 0.0,
+      "n_specific_loss": 0.0
+     }
+    }
+   }
+  }
+ },
+ "exploratory": {
+  "dual_label_proteins": {
+   "b": {
+    "cytoplasm_nucleus_146": {
+     "mean_p_nucleus": 0.672,
+     "mean_p_cytoplasm": 0.282,
+     "argmax_nucleus_or_cytoplasm": 0.993,
+     "both_above_0.2": 0.329
+    },
+    "single_label_nucleus_or_cytoplasm_test": {
+     "mean_p_nucleus": 0.604,
+     "mean_p_cytoplasm": 0.316,
+     "argmax_nucleus_or_cytoplasm": 0.957,
+     "both_above_0.2": 0.271
+    }
+   },
+   "a": {
+    "cytoplasm_nucleus_146": {
+     "mean_p_nucleus": 0.658,
+     "mean_p_cytoplasm": 0.287,
+     "argmax_nucleus_or_cytoplasm": 0.986,
+     "both_above_0.2": 0.281
+    },
+    "single_label_nucleus_or_cytoplasm_test": {
+     "mean_p_nucleus": 0.594,
+     "mean_p_cytoplasm": 0.316,
+     "argmax_nucleus_or_cytoplasm": 0.954,
+     "both_above_0.2": 0.264
+    }
+   },
+   "c": {
+    "cytoplasm_nucleus_146": {
+     "mean_p_nucleus": 0.608,
+     "mean_p_cytoplasm": 0.321,
+     "argmax_nucleus_or_cytoplasm": 0.973,
+     "both_above_0.2": 0.384
+    },
+    "single_label_nucleus_or_cytoplasm_test": {
+     "mean_p_nucleus": 0.612,
+     "mean_p_cytoplasm": 0.297,
+     "argmax_nucleus_or_cytoplasm": 0.957,
+     "both_above_0.2": 0.296
+    }
+   }
+  },
+  "nucleus_cytoplasm_errors": {
+   "model": "primary (b), 3-seed ensemble",
+   "errors": 224,
+   "correct": 1033,
+   "keywords_tested": 104,
+   "significant_q_below_0.05": [
+    {
+     "keyword": "Nucleus",
+     "in_errors": 93,
+     "in_correct": 702,
+     "odds_ratio": 0.33,
+     "p": 3.139230709838556e-13,
+     "q": 3.2647999382320986e-11
+    },
+    {
+     "keyword": "Cytoplasm",
+     "in_errors": 136,
+     "in_correct": 367,
+     "odds_ratio": 2.8,
+     "p": 7.0393027518162e-12,
+     "q": 3.6604374309444237e-10
+    },
+    {
+     "keyword": "Transcription regulation",
+     "in_errors": 29,
+     "in_correct": 343,
+     "odds_ratio": 0.3,
+     "p": 2.9464159685279524e-10,
+     "q": 1.0214242024230235e-08
+    },
+    {
+     "keyword": "Transcription",
+     "in_errors": 32,
+     "in_correct": 350,
+     "odds_ratio": 0.33,
+     "p": 1.302373516270266e-09,
+     "q": 3.3861711423026915e-08
+    },
+    {
+     "keyword": "Nucleosome core",
+     "in_errors": 12,
+     "in_correct": 4,
+     "odds_ratio": 14.56,
+     "p": 7.358910635870702e-07,
+     "q": 1.530653412261106e-05
+    },
+    {
+     "keyword": "DNA-binding",
+     "in_errors": 29,
+     "in_correct": 265,
+     "odds_ratio": 0.43,
+     "p": 2.606531193552367e-05,
+     "q": 0.0004517987402157437
+    },
+    {
+     "keyword": "Translation regulation",
+     "in_errors": 12,
+     "in_correct": 9,
+     "odds_ratio": 6.44,
+     "p": 5.0671325171881205e-05,
+     "q": 0.0007528311168393779
+    },
+    {
+     "keyword": "Zinc",
+     "in_errors": 21,
+     "in_correct": 211,
+     "odds_ratio": 0.4,
+     "p": 5.831077956764667e-05,
+     "q": 0.0007580401343794068
+    },
+    {
+     "keyword": "Zinc-finger",
+     "in_errors": 16,
+     "in_correct": 174,
+     "odds_ratio": 0.38,
+     "p": 0.00012359653229410914,
+     "q": 0.0014282265953985945
+    },
+    {
+     "keyword": "Spermatogenesis",
+     "in_errors": 13,
+     "in_correct": 14,
+     "odds_ratio": 4.48,
+     "p": 0.0002497149019774253,
+     "q": 0.0025970349805652234
+    },
+    {
+     "keyword": "Cytoskeleton",
+     "in_errors": 40,
+     "in_correct": 96,
+     "odds_ratio": 2.12,
+     "p": 0.0004998733374474933,
+     "q": 0.0047260751904126645
+    },
+    {
+     "keyword": "Metal-binding",
+     "in_errors": 30,
+     "in_correct": 241,
+     "odds_ratio": 0.51,
+     "p": 0.0008690145389598273,
+     "q": 0.007531459337651837
+    },
+    {
+     "keyword": "Cilium",
+     "in_errors": 9,
+     "in_correct": 10,
+     "odds_ratio": 4.28,
+     "p": 0.002744896398519404,
+     "q": 0.02195917118815523
+    },
+    {
+     "keyword": "Repressor",
+     "in_errors": 8,
+     "in_correct": 94,
+     "odds_ratio": 0.37,
+     "p": 0.0043486672532946375,
+     "q": 0.032304385310188734
+    },
+    {
+     "keyword": "Cell projection",
+     "in_errors": 13,
+     "in_correct": 23,
+     "odds_ratio": 2.71,
+     "p": 0.007004105263052271,
+     "q": 0.048561796490495746
+    }
+   ],
+   "top_by_p": [
+    {
+     "keyword": "Nucleus",
+     "in_errors": 93,
+     "in_correct": 702,
+     "odds_ratio": 0.33,
+     "p": 3.139230709838556e-13,
+     "q": 3.2647999382320986e-11
+    },
+    {
+     "keyword": "Cytoplasm",
+     "in_errors": 136,
+     "in_correct": 367,
+     "odds_ratio": 2.8,
+     "p": 7.0393027518162e-12,
+     "q": 3.6604374309444237e-10
+    },
+    {
+     "keyword": "Transcription regulation",
+     "in_errors": 29,
+     "in_correct": 343,
+     "odds_ratio": 0.3,
+     "p": 2.9464159685279524e-10,
+     "q": 1.0214242024230235e-08
+    },
+    {
+     "keyword": "Transcription",
+     "in_errors": 32,
+     "in_correct": 350,
+     "odds_ratio": 0.33,
+     "p": 1.302373516270266e-09,
+     "q": 3.3861711423026915e-08
+    },
+    {
+     "keyword": "Nucleosome core",
+     "in_errors": 12,
+     "in_correct": 4,
+     "odds_ratio": 14.56,
+     "p": 7.358910635870702e-07,
+     "q": 1.530653412261106e-05
+    },
+    {
+     "keyword": "DNA-binding",
+     "in_errors": 29,
+     "in_correct": 265,
+     "odds_ratio": 0.43,
+     "p": 2.606531193552367e-05,
+     "q": 0.0004517987402157437
+    },
+    {
+     "keyword": "Translation regulation",
+     "in_errors": 12,
+     "in_correct": 9,
+     "odds_ratio": 6.44,
+     "p": 5.0671325171881205e-05,
+     "q": 0.0007528311168393779
+    },
+    {
+     "keyword": "Zinc",
+     "in_errors": 21,
+     "in_correct": 211,
+     "odds_ratio": 0.4,
+     "p": 5.831077956764667e-05,
+     "q": 0.0007580401343794068
+    },
+    {
+     "keyword": "Zinc-finger",
+     "in_errors": 16,
+     "in_correct": 174,
+     "odds_ratio": 0.38,
+     "p": 0.00012359653229410914,
+     "q": 0.0014282265953985945
+    },
+    {
+     "keyword": "Spermatogenesis",
+     "in_errors": 13,
+     "in_correct": 14,
+     "odds_ratio": 4.48,
+     "p": 0.0002497149019774253,
+     "q": 0.0025970349805652234
+    },
+    {
+     "keyword": "Cytoskeleton",
+     "in_errors": 40,
+     "in_correct": 96,
+     "odds_ratio": 2.12,
+     "p": 0.0004998733374474933,
+     "q": 0.0047260751904126645
+    },
+    {
+     "keyword": "Metal-binding",
+     "in_errors": 30,
+     "in_correct": 241,
+     "odds_ratio": 0.51,
+     "p": 0.0008690145389598273,
+     "q": 0.007531459337651837
+    },
+    {
+     "keyword": "Cilium",
+     "in_errors": 9,
+     "in_correct": 10,
+     "odds_ratio": 4.28,
+     "p": 0.002744896398519404,
+     "q": 0.02195917118815523
+    },
+    {
+     "keyword": "Repressor",
+     "in_errors": 8,
+     "in_correct": 94,
+     "odds_ratio": 0.37,
+     "p": 0.0043486672532946375,
+     "q": 0.032304385310188734
+    },
+    {
+     "keyword": "Cell projection",
+     "in_errors": 13,
+     "in_correct": 23,
+     "odds_ratio": 2.71,
+     "p": 0.007004105263052271,
+     "q": 0.048561796490495746
+    }
+   ],
+   "current_uniprot_lists_both_nucleus_and_cytoplasm": {
+    "errors": [
+     5,
+     224
+    ],
+    "correct": [
+     41,
+     1033
+    ],
+    "share_errors": 0.022,
+    "share_correct": 0.04,
+    "odds_ratio": 0.55,
+    "p": 0.24397712917194658
+   }
+  }
+ }
+}
