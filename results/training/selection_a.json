@@ -1,0 +1,45 @@
+{
+  "pooling": "a",
+  "chosen": {
+    "lr": 0.0003,
+    "dropout": 0.25
+  },
+  "settings": [
+    {
+      "lr": 0.001,
+      "dropout": 0.25,
+      "val_q10": 0.8102719033232628,
+      "val_loss": 0.6287445621548102,
+      "best_epoch": 14,
+      "epochs_run": 34,
+      "seconds": 6.5
+    },
+    {
+      "lr": 0.001,
+      "dropout": 0.5,
+      "val_q10": 0.8120845921450152,
+      "val_loss": 0.6196093325888642,
+      "best_epoch": 17,
+      "epochs_run": 37,
+      "seconds": 8.0
+    },
+    {
+      "lr": 0.0003,
+      "dropout": 0.25,
+      "val_q10": 0.8145015105740181,
+      "val_loss": 0.6110574681953361,
+      "best_epoch": 38,
+      "epochs_run": 58,
+      "seconds": 10.8
+    },
+    {
+      "lr": 0.0003,
+      "dropout": 0.5,
+      "val_q10": 0.8132930513595166,
+      "val_loss": 0.610606020094765,
+      "best_epoch": 51,
+      "epochs_run": 71,
+      "seconds": 13.3
+    }
+  ]
+}

@@ -9,6 +9,10 @@ data/processed/
 # Per-residue embeddings are about 10 GB; scripts/05_embed.py recomputes them.
 data/embeddings/
 
+# Per-epoch training checkpoints, deleted when a run finishes.
+data/checkpoints/
+data/timing_scratch/
+
 # Model checkpoints are fetched from the Hugging Face Hub at a pinned revision.
 # (Root only: results/models/ holds the small fitted heads and is versioned.)
 /models/
