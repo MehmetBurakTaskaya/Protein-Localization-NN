@@ -1,7 +1,8 @@
-"""Draw the figures from stored outputs only (no model is run).
+"""Draw the figures from the files in results/ only (no model is run, no data needed).
 
     python scripts/13_figures.py
 
+fig0  summary for the top of the README
 fig1  per-class F1 against training-set class size
 fig2  confusion matrix of the primary model on setDeepLoc
 fig3  per-class sensitivity lost to each deletion variant
@@ -20,7 +21,6 @@ import matplotlib  # noqa: E402
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
-import pandas as pd  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 
 import common  # noqa: E402
@@ -54,7 +54,10 @@ plt.rcParams.update({
 def save(fig, name):
     os.makedirs(FIG, exist_ok=True)
     for ext in ("png", "pdf"):
-        fig.savefig(os.path.join(FIG, "%s.%s" % (name, ext)), dpi=200, bbox_inches="tight")
+        # no creation date in the PDF, so that a rebuild gives identical bytes
+        meta = {"CreationDate": None} if ext == "pdf" else {}
+        fig.savefig(os.path.join(FIG, "%s.%s" % (name, ext)), dpi=200, bbox_inches="tight",
+                    metadata=meta)
     plt.close(fig)
 
 
@@ -62,9 +65,110 @@ def subtitle(ax, text):
     ax.text(0, 1.02, text, transform=ax.transAxes, color=INK2, fontsize=8.5, va="bottom")
 
 
-def fig1(m, bio, prot):
+def footnote(ax, text):
+    ax.text(0, -0.30, text, transform=ax.transAxes, color=INK2, fontsize=8.5, va="top")
+
+
+def fig0(m, bio):
+    test = m["jobs"]["test"]
+    ref, la = m["reference"]["deeploc_test"], m["reference"]["light_attention_prott5"]
+    boot = test["bootstrap"]["b_minus_a"]
+    fig, (a1, a2, a3) = plt.subplots(1, 3, figsize=(13.6, 4.0),
+                                     gridspec_kw={"width_ratios": [1.15, 1, 1]})
+
+    rows = [("Baseline: logistic regression,\n95 sequence features",
+             test["models"]["logreg"]["q10"], 0.0, ORANGE),
+            ("ESM-2 35M, (a) mean", test["seed_summary"]["a"]["q10"]["mean"],
+             test["seed_summary"]["a"]["q10"]["sd"], BLUE),
+            ("ESM-2 35M, (b) mean + first 30\n(primary)", test["seed_summary"]["b"]["q10"]["mean"],
+             test["seed_summary"]["b"]["q10"]["sd"], BLUE),
+            ("ESM-2 35M, (c) attention", test["seed_summary"]["c"]["q10"]["mean"],
+             test["seed_summary"]["c"]["q10"]["sd"], BLUE)]
+    yy = np.arange(len(rows))
+    a1.grid(True, axis="x")
+    for y, (label, v, sd, col) in zip(yy, rows):
+        a1.errorbar(v, y, xerr=sd if sd else None, fmt="o", color=col, ms=7, capsize=3,
+                    zorder=3, mec=SURFACE, mew=1.2)
+        text = "%.3f%s" % (v, " ± %.3f" % sd if sd else "")
+        if sd:   # left of the dot, clear of the reference lines on the right
+            a1.text(v - 0.012, y, text, color=INK2, fontsize=8.5, ha="right", va="center")
+        else:
+            a1.text(v + 0.012, y, text, color=INK2, fontsize=8.5, ha="left", va="center")
+    for x, name, side in [(ref["published"]["q10"], "DeepLoc 1.0 (2017)\n0.780", "right"),
+                          (la["setDeepLoc_q10"], "ProtT5 3B +\nlight attention\n0.860", "left")]:
+        a1.axvline(x, color=MUTED, linewidth=0.9, linestyle=(0, (3, 3)), zorder=1)
+        a1.text(x + (0.006 if side == "left" else -0.006), -1.05, name, color=MUTED,
+                fontsize=7.5, ha=side, va="top", zorder=4,
+                bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1.0))
+    a1.set_yticks(yy, [r[0] for r in rows])
+    a1.set_ylim(len(rows) - 0.5, -1.15)
+    a1.set_xlim(0.55, 0.95)
+    a1.tick_params(axis="y", length=0)
+    a1.set_xlabel("Q10 accuracy, setDeepLoc (2,773 test proteins)")
+    a1.set_title("Close to DeepLoc with a 35M model", pad=8)
+    footnote(a1, "Pass mark (Q10 ≥ 0.750) met. Adding the first-30 mean\n"
+                 "did not help overall: (b) − (a) %+.3f [%+.3f, %+.3f]."
+             % (boot["difference"], boot["ci95"][0], boot["ci95"][1]))
+
+    abl = bio["secondary"]["ablation"]["b"]
+    classes = ["Mitochondrion", "Plastid", "Extracellular", "Golgi.apparatus", "Nucleus",
+               "Cytoplasm"]
+    yy = np.arange(len(classes))
+    full = [abl["per_class"][c]["sens_full"] for c in classes]
+    cut = [abl["per_class"][c]["sens_full"] - abl["per_class"][c]["loss_N30"] for c in classes]
+    a2.grid(True, axis="x")
+    for y, f, c in zip(yy, full, cut):
+        a2.plot([c, f], [y, y], color=AXIS, linewidth=2, zorder=2)
+    a2.scatter(full, yy, s=46, color=BLUE, zorder=3, edgecolors=SURFACE, linewidths=1.2,
+               label="full sequence")
+    a2.scatter(cut, yy, s=46, color=ORANGE, marker="s", zorder=3, edgecolors=SURFACE,
+               linewidths=1.2, label="residues 1-30 deleted")
+    a2.set_yticks(yy, [SHORT[c] for c in classes])
+    a2.set_ylim(len(classes) - 0.5, -0.5)
+    a2.set_xlim(0, 1)
+    a2.tick_params(axis="y", length=0)
+    a2.set_xlabel("Sensitivity, primary model (b)")
+    a2.set_title("Deleting residues 1-30 removes organelle targeting", pad=8)
+    a2.legend(loc="lower left", fontsize=8, handletextpad=0.3)
+    q = abl["q10"]
+    footnote(a2, "Q10 %.3f → %.3f. Deleting 30 middle or C-terminal\nresidues costs %.1f and "
+                 "%.1f points." % (q["full"], q["N30"], 100 * (q["full"] - q["M30"]),
+                                   100 * (q["full"] - q["C30"])))
+
+    per = bio["expectations"]["E7"]["per_type"]
+    order = ["MT", "SP", "CH", "TM", "NLS", "PTS"]
+    names = {"MT": "mitochondrial transit", "SP": "signal peptide", "CH": "chloroplast transit",
+             "TM": "first transmembrane", "NLS": "nuclear localization",
+             "PTS": "peroxisomal targeting"}
+    yy = np.arange(len(order))
+    med = [per[t]["median_ratio"] for t in order]
+    a3.grid(True, axis="x")
+    a3.scatter(med, yy, s=46, color=[ORANGE if t == "PTS" else BLUE for t in order], zorder=3,
+               edgecolors=SURFACE, linewidths=1.2)
+    for y, v in zip(yy, med):
+        a3.text(v * 1.12, y + 0.05, "%.1f×" % v, color=INK2, fontsize=8.5, va="center")
+    a3.axvline(1, color=MUTED, linewidth=0.9, linestyle=(0, (3, 3)))
+    a3.text(1.06, -0.42, "uniform", color=MUTED, fontsize=7.5, va="center")
+    a3.set_xscale("log")
+    ticks = [0.5, 1, 2, 5, 10, 20]
+    a3.set_xticks(ticks, ["%g" % t for t in ticks])
+    a3.minorticks_off()
+    a3.set_xlim(0.4, 30)
+    a3.set_yticks(yy, ["%s (n=%d)" % (names[t], per[t]["n"]) for t in order])
+    a3.set_ylim(len(order) - 0.5, -0.5)
+    a3.tick_params(axis="y", length=0)
+    a3.set_xlabel("Attention in the annotated signal / uniform (median)")
+    a3.set_title("Attention lands on targeting signals", pad=8)
+    sens_per = abl["per_class"]["Peroxisome"]["sens_full"]
+    footnote(a3, "Pooling (c), 186 test proteins with mapped signals. The\nperoxisomal signal "
+                 "is not used: %.0f of 30 peroxisomal proteins found." % (sens_per * 30))
+    fig.tight_layout(w_pad=2.5)
+    save(fig, "fig0_summary")
+
+
+def fig1(m, bio, splits):
     tm, ref = m["jobs"]["test"]["models"], m["reference"]["deeploc_test"]
-    n_train = prot[prot["set"] == "train"]["label"].value_counts()
+    n_train = splits["per_class"]["train"]
     x = np.array([n_train[c] for c in common.CLASSES])
     series = [
         ("ESM-2 35M, pooling (b) (mean of 3 seeds)", BLUE, "o",
@@ -152,7 +256,7 @@ def fig3(bio):
     save(fig, "fig3_deletion_ablation")
 
 
-def fig4(bio, prot):
+def fig4(bio):
     per = bio["expectations"]["E7"]["per_type"]
     order = [t for t in ["NLS", "MT", "TM", "GPI", "SP", "TH", "CH", "PTS"] if t in per]
     full = {"SP": "signal peptide", "MT": "mitochondrial transit", "CH": "chloroplast transit",
@@ -161,7 +265,10 @@ def fig4(bio, prot):
     with np.load(os.path.join(RES, "predictions", "attention_c_test.npz")) as z:
         accs, off = list(z["accs"]), z["offsets"]
         att = np.mean([z["seed%d" % s].astype(np.float32) for s in SEEDS], axis=0)
-    labels = prot.set_index("acc").loc[accs, "label"].values
+    with np.load(os.path.join(RES, "predictions", "test.npz")) as z:
+        if list(z["accs"]) != accs:
+            raise SystemExit("attention and predictions are not aligned")
+        labels = np.array(common.CLASSES)[z["labels"]]
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.9), gridspec_kw={"width_ratios": [1, 1.25]})
     yy = np.arange(len(order))
     med = [per[t]["median_ratio"] for t in order]
@@ -214,11 +321,12 @@ def fig4(bio, prot):
 def main():
     m = json.load(open(os.path.join(RES, "final_metrics.json"), encoding="utf-8"))
     bio = json.load(open(os.path.join(RES, "biology_checks.json"), encoding="utf-8"))
-    prot = pd.read_parquet(os.path.join(common.PROCESSED, "proteins.parquet"))
-    fig1(m, bio, prot)
+    splits = json.load(open(os.path.join(RES, "dataset_splits.json"), encoding="utf-8"))
+    fig0(m, bio)
+    fig1(m, bio, splits)
     fig2(m)
     fig3(bio)
-    fig4(bio, prot)
+    fig4(bio)
     print("figures written to %s" % FIG)
     return 0
 

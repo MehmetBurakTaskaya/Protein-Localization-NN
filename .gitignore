@@ -18,7 +18,10 @@ data/evaluation_rehearsal/
 # (Root only: results/models/ holds the small fitted heads and is versioned.)
 /models/
 
-# Local environment
+# Local working notes (planning, status, Turkish report) stay outside the repository.
+_local/
+
+# Project virtual environment
 .venv/
 
 # Logs
@@ -29,6 +32,9 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .pytest_cache/
+
+# Editor folders
+.vscode/
 
 # OS
 Thumbs.db
