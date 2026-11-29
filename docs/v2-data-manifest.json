@@ -1,0 +1,19 @@
+{
+  "retrieved": "2026-11-29",
+  "files": [
+    {
+      "path": "deeploc2_hpa/hpa_testset.csv",
+      "url": "https://services.healthtech.dtu.dk/services/DeepLoc-2.0/data/hpa_testset.csv",
+      "bytes": 570089,
+      "sha256": "557553bcd35e3dcb59bbfe90e1fd63341549f0a693c0e725d6c2c8387a463b37",
+      "why": "Human Protein Atlas test set of DeepLoc 2.0: the untouched test set of version 2"
+    },
+    {
+      "path": "mmseqs2/mmseqs-win64.zip",
+      "url": "https://github.com/soedinglab/MMseqs2/releases/download/20-ae60e/mmseqs-win64.zip",
+      "bytes": 26225571,
+      "sha256": "56d79e866cbd0080f17fb51693c750f210ee315f96774b6c1b2eb89924b52540",
+      "why": "MMseqs2 release 20-ae60e, to remove HPA proteins homologous to the training data"
+    }
+  ]
+}

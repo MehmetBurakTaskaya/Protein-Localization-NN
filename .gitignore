@@ -6,8 +6,12 @@ data/raw/
 # DeepLoc sequences and labels are not redistributed here either.
 data/processed/
 
-# Per-residue embeddings are about 10 GB; scripts/05_embed.py recomputes them.
+# Per-residue embeddings are about 10 GB (v1) and 20 GB (v2); the embedding scripts recompute them.
 data/embeddings/
+data/embeddings_v2/
+
+# Third-party tools fetched by scripts/v2/01_download.py (MMseqs2)
+data/tools/
 
 # Per-epoch training checkpoints, deleted when a run finishes.
 data/checkpoints/
