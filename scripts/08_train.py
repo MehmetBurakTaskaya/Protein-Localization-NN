@@ -106,7 +106,8 @@ class Residues:
         d = os.path.join(EMB, job)
         summary = json.load(open(os.path.join(EMB, "summary.json"), encoding="utf-8"))
         self.shards, loc, accs = [], [], []
-        for i in range(summary["jobs"][job]["shards"]):
+        key = job.replace("_", ":", 1) if job.startswith("test_") else job  # dir test_N30
+        for i in range(summary["jobs"][key]["shards"]):
             meta = np.load(os.path.join(d, "shard_%05d_meta.npz" % i))
             self.shards.append(np.load(os.path.join(d, "shard_%05d.npy" % i), mmap_mode="r"))
             off = meta["offsets"]

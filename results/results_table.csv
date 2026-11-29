@@ -1,0 +1,5 @@
+Model,setDeepLoc Q10,Gorodkin,macro-F1,setHARD Q10
+Baseline: logistic regression on 95 sequence features,0.587,0.499,0.435,0.431
+"This project: ESM-2 35M, (b) mean + first-30 mean, MLP (3 seeds, mean ± sd)",0.761 ± 0.005,0.710 ± 0.007,0.630 ± 0.002,0.540 ± 0.010
+DeepLoc 1.0 (2017): 16-network ensemble on PSI-BLAST profiles,0.7797,0.7347,0.655 (from its Table 5),—
+"Light attention on ProtT5, 3B parameters (2021), upper reference",0.860 ± 0.003,—,—,0.652 ± 0.006
