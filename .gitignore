@@ -2,7 +2,11 @@
 # their sizes and SHA-256 sums against docs/data-manifest.json.
 data/raw/
 
-# Per-residue embeddings are several GB; scripts/04_embed.py recomputes them.
+# The protein table is built from the raw downloads by scripts/04_build_dataset.py, so the
+# DeepLoc sequences and labels are not redistributed here either.
+data/processed/
+
+# Per-residue embeddings are about 10 GB; scripts/05_embed.py recomputes them.
 data/embeddings/
 
 # Model checkpoints are fetched from the Hugging Face Hub at a pinned revision.

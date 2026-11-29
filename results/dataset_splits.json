@@ -1,0 +1,69 @@
+{
+  "sets": {
+    "train": 9381,
+    "test": 2773,
+    "val": 1655,
+    "hard": 490,
+    "cn": 146
+  },
+  "per_class": {
+    "train": {
+      "Nucleus": 2752,
+      "Cytoplasm": 1740,
+      "Extracellular": 1322,
+      "Mitochondrion": 1003,
+      "Cell.membrane": 906,
+      "Endoplasmic.reticulum": 594,
+      "Plastid": 511,
+      "Golgi.apparatus": 238,
+      "Lysosome/Vacuole": 214,
+      "Peroxisome": 101
+    },
+    "val": {
+      "Nucleus": 476,
+      "Cytoplasm": 276,
+      "Extracellular": 243,
+      "Mitochondrion": 200,
+      "Cell.membrane": 161,
+      "Endoplasmic.reticulum": 95,
+      "Plastid": 91,
+      "Golgi.apparatus": 48,
+      "Lysosome/Vacuole": 42,
+      "Peroxisome": 23
+    },
+    "test": {
+      "Nucleus": 808,
+      "Cytoplasm": 508,
+      "Extracellular": 393,
+      "Mitochondrion": 302,
+      "Cell.membrane": 273,
+      "Endoplasmic.reticulum": 173,
+      "Plastid": 152,
+      "Golgi.apparatus": 70,
+      "Lysosome/Vacuole": 64,
+      "Peroxisome": 30
+    },
+    "hard": {
+      "Cytoplasm": 117,
+      "Nucleus": 99,
+      "Cell.membrane": 98,
+      "Extracellular": 92,
+      "Endoplasmic.reticulum": 34,
+      "Golgi.apparatus": 13,
+      "Lysosome/Vacuole": 13,
+      "Plastid": 11,
+      "Mitochondrion": 10,
+      "Peroxisome": 3
+    },
+    "cn": {
+      "Cytoplasm-Nucleus": 146
+    }
+  },
+  "residues_seen_by_model": {
+    "train": 4431436,
+    "val": 773603,
+    "test": 1351752,
+    "hard": 223725,
+    "cn": 77729
+  }
+}
