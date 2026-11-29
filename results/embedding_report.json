@@ -1,0 +1,59 @@
+{
+  "model": "esm2_t12_35M_UR50D",
+  "jobs": {
+    "train": {
+      "proteins": 9381,
+      "residues": 4431436,
+      "max_abs_diff_stored_vs_recomputed_mean": 0.000293731689453125
+    },
+    "val": {
+      "proteins": 1655,
+      "residues": 773603,
+      "max_abs_diff_stored_vs_recomputed_mean": 0.000202178955078125
+    },
+    "test": {
+      "proteins": 2773,
+      "residues": 1351752,
+      "max_abs_diff_stored_vs_recomputed_mean": 0.0001659393310546875
+    },
+    "hard": {
+      "proteins": 490,
+      "residues": 223725,
+      "max_abs_diff_stored_vs_recomputed_mean": 0.0001125335693359375
+    },
+    "cn": {
+      "proteins": 146,
+      "residues": 77729,
+      "max_abs_diff_stored_vs_recomputed_mean": 6.937980651855469e-05
+    },
+    "test:N30": {
+      "proteins": 2773,
+      "residues": 1277655,
+      "max_abs_diff_stored_vs_recomputed_mean": 0.000301361083984375
+    },
+    "test:M30": {
+      "proteins": 2773,
+      "residues": 1268562,
+      "max_abs_diff_stored_vs_recomputed_mean": 0.00018167495727539062
+    },
+    "test:C30": {
+      "proteins": 2773,
+      "residues": 1277655,
+      "max_abs_diff_stored_vs_recomputed_mean": 0.0002536773681640625
+    }
+  },
+  "threads": 8,
+  "compute_minutes_in_shards": 53.7,
+  "wall_minutes": 53.9,
+  "invocations": 3,
+  "residues": 10682117,
+  "residues_per_second": 3315,
+  "peak_working_set_mb": 1025,
+  "disk_gb": 10.34,
+  "train_residues_in_moments": 4431436,
+  "train_residue_sd_min_max": [
+    0.19506271183490753,
+    1.6152889728546143
+  ],
+  "residue_file_read_gb_per_s": 1.95
+}
