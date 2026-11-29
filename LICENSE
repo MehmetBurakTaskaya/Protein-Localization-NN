@@ -22,8 +22,12 @@ SOFTWARE.
 
 ---
 
-The code in this repository is licensed as above. It reimplements a method
-published by Sample et al. (2019), Nature Biotechnology 37:803-809,
-doi:10.1038/s41587-019-0164-5, and uses data deposited at NCBI GEO under
-accession GSE114002. That publication and that data set carry their own terms
-and are not covered by this license.
+The code in this repository is licensed as above. It reimplements the DeepLoc
+benchmark of Almagro Armenteros et al. (2017), Bioinformatics 33:3387-3395,
+doi:10.1093/bioinformatics/btx431, with the frozen-embedding method of Stärk
+et al. (2021), Bioinformatics Advances 1:vbab035, doi:10.1093/bioadv/vbab035.
+It uses the DeepLoc data set, the ESM-2 protein language model of Lin et al.
+(2023), Science 379:1123-1130, and, in version 2, the Human Protein Atlas test
+set distributed with DeepLoc 2.0 (Thumuluri et al. (2022), Nucleic Acids
+Research 50:W228-W234, doi:10.1093/nar/gkac278). Those publications, data sets
+and models carry their own terms and are not covered by this license.
