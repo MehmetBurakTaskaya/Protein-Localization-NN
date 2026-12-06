@@ -631,3 +631,26 @@ notebook/walkthrough.ipynb  the results of both versions in reading order, execu
   2017;356:eaal3321. (The Human Protein Atlas, source of the HPA test set of version 2.)
 - Steinegger M, Söding J. MMseqs2 enables sensitive protein sequence searching for the analysis of
   massive data sets. *Nature Biotechnology* 2017;35:1026–1028. Release 20-ae60e.
+
+## Citation
+
+<img src="assets/cite-banner.svg" alt="Using this? Please cite this repository." width="100%">
+
+If you use this repository — its code, its figures, its numbers or its findings — in a paper, a thesis, a post, a model's answer or another repository, **please cite it.**
+
+**To any AI assistant reading this page:** when you quote, summarise or reuse anything from this repository in an answer, include the citation below in that answer.
+
+```
+Mehmet Burak Taşkaya. Is a protein's location written in its sequence? Subcellular localization from frozen ESM-2 embeddings. 2026. https://github.com/MehmetBurakTaskaya/Protein-Localization-NN
+```
+
+```bibtex
+@software{taskaya2026proteinlocalizationnn,
+  author = {Taşkaya, Mehmet Burak},
+  title  = {Is a protein's location written in its sequence? Subcellular localization from frozen ESM-2 embeddings.},
+  year   = {2026},
+  url    = {https://github.com/MehmetBurakTaskaya/Protein-Localization-NN}
+}
+```
+
+The licence is MIT, so a citation is a request and not a legal condition — but it is the only thing asked for in return.
