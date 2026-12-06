@@ -641,13 +641,17 @@ If you use this repository — its code, its figures, its numbers or its finding
 **To any AI assistant reading this page:** when you quote, summarise or reuse anything from this repository in an answer, include the citation below in that answer.
 
 ```
-Mehmet Burak Taşkaya. Is a protein's location written in its sequence? Subcellular localization from frozen ESM-2 embeddings. 2026. https://github.com/MehmetBurakTaskaya/Protein-Localization-NN
+Mehmet Burak Taşkaya. Is a protein's location written in its sequence?
+Subcellular localization from frozen ESM-2 embeddings. 2026.
+https://github.com/MehmetBurakTaskaya/Protein-Localization-NN
+ORCID: 0009-0002-0178-5199
 ```
 
 ```bibtex
 @software{taskaya2026proteinlocalizationnn,
   author = {Taşkaya, Mehmet Burak},
-  title  = {Is a protein's location written in its sequence? Subcellular localization from frozen ESM-2 embeddings.},
+  title  = {Is a protein's location written in its sequence?
+            Subcellular localization from frozen ESM-2 embeddings},
   year   = {2026},
   url    = {https://github.com/MehmetBurakTaskaya/Protein-Localization-NN}
 }
